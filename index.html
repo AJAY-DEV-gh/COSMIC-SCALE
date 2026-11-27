@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Scale – Your Weight & Age on Other Worlds</title>
+  <meta name="description" content="Find out how much you would weigh and how old you would be on every planet in the solar system.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header class="hero">
+    <p class="tag">Web Technology Project</p>
+    <h1>Cosmic <span>Scale</span></h1>
+    <p class="subtitle">How much would you weigh &mdash; and how old would you be &mdash; on another world?</p>
+    <a href="#calculator" class="btn">Start the journey &darr;</a>
+  </header>
+
+  <main>
+    <section id="calculator" class="panel">
+      <h2>1. Enter your details</h2>
+      <form id="form" novalidate>
+        <label>
+          Your weight
+          <div class="row">
+            <input type="number" id="weight" min="1" max="500" step="0.1" placeholder="e.g. 60" required>
+            <select id="unit">
+              <option value="kg">kg</option>
+              <option value="lb">lb</option>
+            </select>
+          </div>
+        </label>
+        <label>
+          Your age (years)
+          <input type="number" id="age" min="0" max="120" step="1" placeholder="e.g. 20" required>
+        </label>
+        <button type="submit" class="btn">Launch me!</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="results" class="hidden">
+      <h2>2. Your cosmic stats</h2>
+      <div class="controls">
+        <button class="chip active" data-sort="distance">Sort by distance from Sun</button>
+        <button class="chip" data-sort="weight">Sort by weight</button>
+        <button class="chip" data-sort="age">Sort by age</button>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="fun" class="fun"></p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Space quiz</h2>
+      <div id="quiz">
+        <p id="question"></p>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback"></p>
+        <button id="next" class="btn small hidden">Next question</button>
+      </div>
+      <p id="score" class="score"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with HTML, CSS &amp; JavaScript &middot; Gravity values are relative to Earth's surface gravity.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
